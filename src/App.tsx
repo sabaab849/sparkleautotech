@@ -1942,6 +1942,202 @@ function ProfileScreen({ navigate }: { navigate: (route: CustomerRoute) => void 
   );
 }
 
+function WeeklyBookingsChart() {
+  const [hover, setHover] = useState<number | null>(null);
+  const data = [
+    { day: "Mon", value: 86 },
+    { day: "Tue", value: 118 },
+    { day: "Wed", value: 104 },
+    { day: "Thu", value: 147 },
+    { day: "Fri", value: 132 },
+    { day: "Sat", value: 170 },
+    { day: "Sun", value: 127 },
+  ];
+  const max = Math.max(...data.map((d) => d.value));
+  const w = 220;
+  const h = 90;
+  const px = 8;
+  const py = 6;
+  const cw = w - px * 2;
+  const ch = h - py * 2;
+  const points = data.map((d, i) => ({
+    x: px + (i / (data.length - 1)) * cw,
+    y: py + ch - (d.value / (max * 1.15)) * ch,
+  }));
+  const lineD = points
+    .map((p, i) => {
+      if (i === 0) return `M${p.x},${p.y}`;
+      const prev = points[i - 1];
+      const cpx = (prev.x + p.x) / 2;
+      return `C${cpx},${prev.y} ${cpx},${p.y} ${p.x},${p.y}`;
+    })
+    .join(" ");
+  const areaD = `${lineD} L${points[points.length - 1].x},${h} L${points[0].x},${h} Z`;
+
+  return (
+    <div className="panel overview-chart refined-chart">
+      <div className="chart-header">
+        <div>
+          <h3>Weekly bookings</h3>
+          <strong>742</strong>
+        </div>
+        <span className="chart-badge up">+14%</span>
+      </div>
+      <div className="chart-area">
+        <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="bookingFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--blue)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--blue)" stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
+          {[0.25, 0.5, 0.75].map((frac) => (
+            <line
+              key={frac}
+              x1={px}
+              x2={w - px}
+              y1={py + ch * (1 - frac)}
+              y2={py + ch * (1 - frac)}
+              stroke="#e8ecf0"
+              strokeWidth="0.5"
+            />
+          ))}
+          <path d={areaD} fill="url(#bookingFill)" />
+          <path d={lineD} fill="none" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" />
+          {points.map((p, i) => (
+            <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+              <circle cx={p.x} cy={p.y} r={8} fill="transparent" />
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={i === data.length - 1 || hover === i ? 3.5 : 0}
+                fill="var(--blue)"
+                stroke="#fff"
+                strokeWidth="1.5"
+                className="chart-dot"
+              />
+            </g>
+          ))}
+          {hover !== null && (
+            <g>
+              <line
+                x1={points[hover].x}
+                x2={points[hover].x}
+                y1={points[hover].y + 5}
+                y2={h}
+                stroke="var(--blue)"
+                strokeWidth="0.5"
+                strokeDasharray="2,2"
+                opacity="0.4"
+              />
+            </g>
+          )}
+        </svg>
+        {hover !== null && (
+          <div
+            className="chart-tooltip"
+            style={{ left: `${(points[hover].x / w) * 100}%`, top: `${(points[hover].y / h) * 100 - 14}%` }}
+          >
+            <b>{data[hover].value}</b>
+            <span>{data[hover].day}</span>
+          </div>
+        )}
+      </div>
+      <div className="chart-labels">
+        {data.map((d, i) => (
+          <span key={i} className={cx(hover === i && "active")}>{d.day}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RevenueChart() {
+  const [hover, setHover] = useState<number | null>(null);
+  const data = [
+    { date: "12", value: 0.72 },
+    { date: "13", value: 1.04 },
+    { date: "14", value: 1.22 },
+    { date: "15", value: 0.96 },
+    { date: "16", value: 1.52 },
+    { date: "17", value: 1.76 },
+    { date: "18", value: 1.88 },
+  ];
+  const max = Math.max(...data.map((d) => d.value));
+  const avg = data.reduce((s, d) => s + d.value, 0) / data.length;
+  const h = 90;
+  const barW = 18;
+  const gap = 10;
+  const totalW = data.length * barW + (data.length - 1) * gap;
+  const px = 14;
+  const w = totalW + px * 2;
+  const py = 8;
+  const ch = h - py * 2;
+  const avgY = py + ch - (avg / (max * 1.15)) * ch;
+
+  return (
+    <div className="panel overview-chart refined-chart">
+      <div className="chart-header">
+        <div>
+          <h3>Revenue</h3>
+          <strong>₹6.82L</strong>
+        </div>
+        <span className="chart-badge up green">+18%</span>
+      </div>
+      <div className="chart-area">
+        <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#22c55e" />
+              <stop offset="100%" stopColor="#16a34a" />
+            </linearGradient>
+          </defs>
+          <line x1={px} x2={w - px} y1={avgY} y2={avgY} stroke="#22c55e" strokeWidth="0.6" strokeDasharray="3,3" opacity="0.5" />
+          <text x={w - px + 2} y={avgY + 2} fill="#22c55e" fontSize="4.5" opacity="0.7">avg</text>
+          {data.map((d, i) => {
+            const barH = (d.value / (max * 1.15)) * ch;
+            const x = px + i * (barW + gap);
+            const y = py + ch - barH;
+            const isHovered = hover === i;
+            return (
+              <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+                <rect x={x} y={py} width={barW} height={ch} fill="transparent" />
+                <rect
+                  x={x}
+                  y={y}
+                  width={barW}
+                  height={barH}
+                  rx={4}
+                  fill={isHovered ? "#16a34a" : "url(#revFill)"}
+                  opacity={isHovered ? 1 : 0.85}
+                  className="rev-bar"
+                />
+              </g>
+            );
+          })}
+        </svg>
+        {hover !== null && (
+          <div
+            className="chart-tooltip green"
+            style={{
+              left: `${((px + hover * (barW + gap) + barW / 2) / w) * 100}%`,
+              top: `${((py + ch - (data[hover].value / (max * 1.15)) * ch) / h) * 100 - 14}%`,
+            }}
+          >
+            <b>₹{data[hover].value}L</b>
+            <span>Jun {data[hover].date}</span>
+          </div>
+        )}
+      </div>
+      <div className="chart-labels">
+        {data.map((d, i) => (
+          <span key={i} className={cx(hover === i && "active")}>{d.date}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CustomerApp() {
   const [step, setStep] = useState<CustomerRoute>("home");
   const [selectedVehicle, setSelectedVehicle] = useState("creta");
@@ -3381,40 +3577,13 @@ function AdminDashboard() {
                 })}
               </div>
               <div className="overview-insights">
-                <div className="panel overview-chart">
-                  <div>
-                    <h3>Weekly bookings</h3>
-                    <strong>742</strong>
-                    <span>+14% vs last week</span>
-                  </div>
-                  <div className="spark-bars">
-                    {[48, 66, 58, 82, 74, 95, 71].map((value, index) => (
-                      <i key={index} style={{ height: `${value}%` }}>
-                        <small>{["M", "T", "W", "T", "F", "S", "S"][index]}</small>
-                      </i>
-                    ))}
-                  </div>
-                </div>
-                <div className="panel overview-chart">
-                  <div>
-                    <h3>Revenue</h3>
-                    <strong>₹6.82L</strong>
-                    <span>June · +18%</span>
-                  </div>
-                  <div className="spark-bars green">
-                    {[36, 52, 61, 48, 76, 88, 94].map((value, index) => (
-                      <i key={index} style={{ height: `${value}%` }}>
-                        <small>{index + 12}</small>
-                      </i>
-                    ))}
-                  </div>
-                </div>
+                <WeeklyBookingsChart />
+                <RevenueChart />
                 <div className="panel activity-panel">
                   <h3>Service mix</h3>
                   {[
-                    ["Full car care", "42%"],
-                    ["Interior", "27%"],
-                    ["Exterior", "23%"],
+                    ["Advance Servicing", "58%"],
+                    ["Standard Servicing", "34%"],
                     ["Add-ons", "8%"],
                   ].map((row) => (
                     <div key={row[0]}>
@@ -3564,81 +3733,6 @@ function AdminDashboard() {
                     </tbody>
                   </table>
                 </div>
-                <aside className="live-monitor panel">
-                  <div className="panel-head">
-                    <div>
-                      <span className="live-label">
-                        <i /> LIVE
-                      </span>
-                      <h2>Service monitor</h2>
-                    </div>
-                    <button>
-                      <X size={17} />
-                    </button>
-                  </div>
-                  <div className="monitor-video">
-                    <img src={bodycamPov} alt="First-person body camera service preview" />
-                    <span className="monitor-time">00:42:18</span>
-                    <span className="monitor-camera">
-                      <Camera size={12} /> POV PREVIEW
-                    </span>
-                    <span className="integration-label">INTEGRATION PLACEHOLDER</span>
-                  </div>
-                  <div className="monitor-title">
-                    <div>
-                      <span>SAT-240619</span>
-                      <h3>Standard Servicing · Hyundai Creta</h3>
-                      <p>Arjun Khanna · Powai</p>
-                    </div>
-                    <button>
-                      <MoreHorizontal size={18} />
-                    </button>
-                  </div>
-                  <div className="monitor-worker">
-                    <div className="avatar">RM</div>
-                    <span>
-                      <strong>
-                        Rahul More <BadgeCheck size={13} />
-                      </strong>
-                      <small>SPK-1842 · Verified</small>
-                    </span>
-                    <button>
-                      <Phone size={15} />
-                    </button>
-                  </div>
-                  <div className="monitor-progress">
-                    <div>
-                      <span>Service progress</span>
-                      <strong>3 of 5 tasks</strong>
-                    </div>
-                    <p>
-                      <i />
-                    </p>
-                    <small>
-                      <Timer size={13} /> ~48 minutes remaining
-                    </small>
-                  </div>
-                  <div className="signal-grid">
-                    <div>
-                      <Wifi size={16} />
-                      <span>
-                        <small>Connection</small>
-                        <strong>Strong · 5G</strong>
-                      </span>
-                    </div>
-                    <div>
-                      <Zap size={16} />
-                      <span>
-                        <small>Battery</small>
-                        <strong>81%</strong>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="admin-actions">
-                    <button>Message worker</button>
-                    <button className="danger">Flag issue</button>
-                  </div>
-                </aside>
               </div>
               <div className="exceptions-row">
                 <div className="panel exception-card">

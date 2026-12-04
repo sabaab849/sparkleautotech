@@ -1,0 +1,12 @@
+{
+  "name": "@sparkle/shared-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "lucide-react": "^1.85.0",
+    "react": "^19.0.0"
+  }
+}

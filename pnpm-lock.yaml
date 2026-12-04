@@ -46,6 +46,148 @@ importers:
         specifier: ^8.1.7
         version: 8.1.7(@types/node@22.19.17)(jiti@2.6.1)
 
+  apps/admin-dashboard:
+    dependencies:
+      '@sparkle/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@sparkle/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
+      '@sparkle/shared-ui':
+        specifier: workspace:*
+        version: link:../../packages/shared-ui
+      lucide-react:
+        specifier: ^1.85.0
+        version: 1.85.0(@types/react@19.2.14)(react@19.2.4)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.4(react@19.2.4)
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.0.0
+        version: 4.2.2(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.2.3(@types/react@19.2.14)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.0
+        version: 6.0.1(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.2.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.1.7
+        version: 8.1.7(@types/node@22.19.17)(jiti@2.6.1)
+
+  apps/customer-app:
+    dependencies:
+      '@sparkle/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@sparkle/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
+      '@sparkle/shared-ui':
+        specifier: workspace:*
+        version: link:../../packages/shared-ui
+      lucide-react:
+        specifier: ^1.85.0
+        version: 1.85.0(@types/react@19.2.14)(react@19.2.4)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.4(react@19.2.4)
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.0.0
+        version: 4.2.2(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.2.3(@types/react@19.2.14)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.0
+        version: 6.0.1(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.2.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.1.7
+        version: 8.1.7(@types/node@22.19.17)(jiti@2.6.1)
+
+  apps/worker-app:
+    dependencies:
+      '@sparkle/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@sparkle/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
+      '@sparkle/shared-ui':
+        specifier: workspace:*
+        version: link:../../packages/shared-ui
+      lucide-react:
+        specifier: ^1.85.0
+        version: 1.85.0(@types/react@19.2.14)(react@19.2.4)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.4(react@19.2.4)
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.0.0
+        version: 4.2.2(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.2.3(@types/react@19.2.14)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.0
+        version: 6.0.1(vite@8.1.7(@types/node@22.19.17)(jiti@2.6.1))
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.2.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.1.7
+        version: 8.1.7(@types/node@22.19.17)(jiti@2.6.1)
+
+  packages/design-tokens: {}
+
+  packages/shared-types: {}
+
+  packages/shared-ui:
+    dependencies:
+      lucide-react:
+        specifier: ^1.85.0
+        version: 1.85.0(@types/react@19.2.14)(react@19.2.4)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+
 packages:
 
   '@emnapi/core@1.11.1':
