@@ -1,0 +1,10 @@
+{
+  "description": "Book and manage on-demand car cleaning and automotive services in Mumbai, with live camera visibility, verified workers, and service progress tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
