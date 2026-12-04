@@ -1290,7 +1290,6 @@ function ConfirmedScreen({
         <PrimaryButton onClick={next}>
           View booking status <ArrowRight size={17} />
         </PrimaryButton>
-        <button className="outline-button">Add to calendar</button>
       </div>
     </div>
   );
