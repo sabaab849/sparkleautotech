@@ -1377,7 +1377,7 @@ function LiveScreen({ next, back }: { next: () => void; back: () => void }) {
       <div className="live-video">
         <img
           src={bodycamPov}
-          alt="First-person body camera view of gloved hands cleaning a vehicle"
+          alt="First-person bodycam view of worker servicing a car"
         />
         <div className="video-shade" />
         <div className="live-topbar">
