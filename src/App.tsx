@@ -141,68 +141,32 @@ const vehicleCatalogue = {
 
 const services: Service[] = [
   {
-    id: "premium-exterior",
-    name: "Premium Exterior Wash",
-    category: "Exterior",
-    description: "Foam wash, pressure rinse and hand-finished exterior care.",
-    price: 899,
-    duration: "60 mins",
+    id: "standard-servicing",
+    name: "Standard Servicing",
+    category: "Servicing",
+    description: "Essential service package to keep your car running smoothly.",
+    price: 2999,
+    duration: "120 mins",
     included: [
-      "Pre-wash inspection",
-      "pH-neutral foam wash",
-      "Wheels, tyres and glass",
-      "Hand dry and quality check",
+      "Engine oil and filter change",
+      "Brake inspection",
+      "Fluid top-up",
+      "Multi-point check",
     ],
   },
   {
-    id: "deep-interior",
-    name: "Deep Interior Cleaning",
-    category: "Interior",
-    description: "Detailed cabin cleaning with vacuuming and touchpoint sanitisation.",
-    price: 1299,
-    duration: "90 mins",
+    id: "advance-servicing",
+    name: "Advance Servicing",
+    category: "Servicing",
+    description: "Comprehensive bumper-to-bumper service with detailed diagnostics.",
+    price: 5999,
+    duration: "240 mins",
     included: [
-      "Seats and carpets vacuumed",
-      "Dashboard and door panels",
-      "Floor mat cleaning",
-      "Touchpoint sanitisation",
+      "Full engine diagnostics",
+      "AC and electrical check",
+      "Suspension and alignment",
+      "Complete fluid replacement",
     ],
-  },
-  {
-    id: "complete",
-    name: "Complete Car Wash",
-    category: "Full car care",
-    description: "A balanced inside-and-out refresh for regular car care.",
-    price: 1599,
-    duration: "110 mins",
-    included: ["Exterior foam wash", "Interior vacuum", "Dashboard polish", "Tyre dressing"],
-  },
-  {
-    id: "spa",
-    name: "Premium Car Spa",
-    category: "Full car care",
-    description: "Our signature deep clean with finish protection and evidence.",
-    price: 2299,
-    duration: "150 mins",
-    included: ["Complete wash", "Deep interior care", "Wax protection", "8-point quality audit"],
-  },
-  {
-    id: "alloy",
-    name: "Alloy Wheel Cleaning",
-    category: "Add-on",
-    description: "Targeted brake-dust removal and protective finish.",
-    price: 349,
-    duration: "25 mins",
-    included: ["Wheel-safe cleaner", "Detail brush clean", "Tyre dressing"],
-  },
-  {
-    id: "engine",
-    name: "Engine Bay Cleaning",
-    category: "Add-on",
-    description: "Careful low-moisture degreasing for accessible engine surfaces.",
-    price: 599,
-    duration: "35 mins",
-    included: ["Protected-component prep", "Surface degreasing", "Final inspection"],
   },
 ];
 
@@ -429,7 +393,7 @@ function HomeScreen({
 
       <button className="search-box">
         <Search size={17} />
-        Search cleaning, detailing, repair…
+        Search servicing, inspection, repair…
       </button>
 
       <button className="vehicle-banner" onClick={next}>
@@ -451,10 +415,10 @@ function HomeScreen({
         </div>
         <div className="category-grid">
           {[
-            [Sparkles, "Car wash", "From ₹499"],
-            [Zap, "Detailing", "From ₹1,499"],
-            [Wrench, "Repairs", "At your door"],
+            [Wrench, "Standard", "From ₹2,999"],
+            [Zap, "Advance", "From ₹5,999"],
             [Gauge, "Inspection", "60-point check"],
+            [Sparkles, "Detailing", "Coming soon"],
           ].map(([Icon, title, sub]) => {
             const CategoryIcon = Icon as typeof Sparkles;
             return (
@@ -509,7 +473,7 @@ function HomeScreen({
           </span>
           <span>
             <small>UPCOMING BOOKING</small>
-            <strong>Premium Exterior Wash</strong>
+            <strong>Standard Servicing</strong>
             <p>Hyundai Creta · 10:00 AM</p>
           </span>
           <ChevronRight size={17} />
@@ -766,12 +730,12 @@ function ServiceScreen({
   return (
     <div className="mobile-screen">
       <MobileHeader
-        title="Car wash"
+        title="Servicing"
         back={back}
         action={<button className="text-button">Creta</button>}
       />
       <div className="filter-row">
-        {["Recommended", "Exterior", "Interior", "Full car"].map((item) => (
+        {["Recommended", "Servicing"].map((item) => (
           <button
             key={item}
             className={cx("filter-chip", category === item && "active")}
@@ -958,7 +922,7 @@ function ScheduleScreen({
       <div className="screen-body schedule-body">
         <div className="screen-heading">
           <h1>When should we come?</h1>
-          <p>Deep Clean takes approximately 90 minutes.</p>
+          <p>Servicing time depends on the package selected.</p>
         </div>
         <div className="date-row">
           {[
@@ -1585,7 +1549,7 @@ function CompleteScreen({ restart }: { restart: () => void }) {
           </div>
           <div className="rating-tags">
             <button>Professional</button>
-            <button>Great cleaning</button>
+            <button>Great service</button>
             <button>On time</button>
           </div>
         </div>
@@ -1612,47 +1576,47 @@ function BookingsScreen({ navigate }: { navigate: (route: CustomerRoute) => void
     {
       id: "SAT-240619",
       tab: "Upcoming",
-      service: "Premium Exterior Wash",
+      service: "Standard Servicing",
       vehicle: "Hyundai Creta · MH 02 FP 4871",
       date: "19 Jun · 10:00 AM",
       worker: "Rahul More",
-      amount: "₹1,212",
+      amount: "₹3,112",
       status: "Professional en route",
     },
     {
       id: "SAT-240621",
       tab: "In Progress",
-      service: "Deep Interior Cleaning",
+      service: "Advance Servicing",
       vehicle: "Honda City · MH 43 BN 6082",
       date: "19 Jun · 11:30 AM",
       worker: "Sanjay Patil",
-      amount: "₹1,412",
+      amount: "₹6,112",
       status: "Service in progress",
     },
     {
       id: "SAT-240512",
       tab: "Completed",
-      service: "Complete Car Wash",
+      service: "Standard Servicing",
       vehicle: "Maruti Suzuki Baleno",
       date: "12 Jun · 3:30 PM",
       worker: "Pooja Kale",
-      amount: "₹1,648",
+      amount: "₹3,112",
       status: "Completed",
     },
     {
       id: "SAT-240428",
       tab: "Completed",
-      service: "Interior Vacuuming",
+      service: "Advance Servicing",
       vehicle: "Hyundai Creta",
       date: "28 May · 9:00 AM",
       worker: "Imran Khan",
-      amount: "₹799",
+      amount: "₹6,112",
       status: "Completed",
     },
     {
       id: "SAT-240404",
       tab: "Cancelled",
-      service: "Foam Wash",
+      service: "Standard Servicing",
       vehicle: "Hyundai Creta",
       date: "4 May · 2:00 PM",
       worker: "Not assigned",
@@ -1982,7 +1946,7 @@ function ProfileScreen({ navigate }: { navigate: (route: CustomerRoute) => void 
 function CustomerApp() {
   const [step, setStep] = useState<CustomerRoute>("home");
   const [selectedVehicle, setSelectedVehicle] = useState("creta");
-  const [selectedService, setSelectedService] = useState("premium-exterior");
+  const [selectedService, setSelectedService] = useState("standard-servicing");
   const [selectedAddress, setSelectedAddress] = useState("home");
   const [selectedSlot, setSelectedSlot] = useState("10:00 AM");
   const [addon, setAddon] = useState(false);
@@ -2267,7 +2231,7 @@ function WorkerApp() {
                 <Camera size={11} /> BODYCAM
               </span>
             </div>
-            <h2>Deep Clean · SUV</h2>
+            <h2>Standard Servicing · SUV</h2>
             <p>Hyundai Creta · MH 02 FP 4871</p>
             <div className="job-location">
               <MapPin size={15} />
@@ -2314,7 +2278,7 @@ function WorkerApp() {
             [
               "SAT-240619",
               "Aarav Mehta",
-              "Premium Exterior Wash",
+              "Standard Servicing",
               "Hyundai Creta",
               "MH 02 FP 4871",
               "Seawoods",
@@ -2324,7 +2288,7 @@ function WorkerApp() {
             [
               "SAT-240621",
               "Riya Shah",
-              "Interior Deep Cleaning",
+              "Advance Servicing",
               "Honda City",
               "MH 43 BN 6082",
               "Nerul",
@@ -2334,7 +2298,7 @@ function WorkerApp() {
             [
               "SAT-240624",
               "Karan Patel",
-              "Complete Car Wash",
+              "Standard Servicing",
               "Tata Nexon",
               "MH 46 CQ 7314",
               "Vashi",
@@ -2344,7 +2308,7 @@ function WorkerApp() {
             [
               "SAT-240627",
               "Ananya Desai",
-              "Premium Car Spa",
+              "Advance Servicing",
               "Kia Seltos",
               "MH 01 EL 8820",
               "Belapur",
@@ -2400,8 +2364,8 @@ function WorkerApp() {
             <span>CONFIRMED</span>
             <small>SAT-240619</small>
           </div>
-          <h1>Deep Clean · Hyundai Creta</h1>
-          <p className="job-sub">Thursday, 10:00 AM · 90 minutes</p>
+          <h1>Standard Servicing · Hyundai Creta</h1>
+          <p className="job-sub">Thursday, 10:00 AM · 120 minutes</p>
           <div className="customer-line">
             <div className="avatar light">AK</div>
             <span>
@@ -2425,13 +2389,13 @@ function WorkerApp() {
           <h3>Service checklist preview</h3>
           <ul className="preview-list">
             <li>
-              <Check size={14} /> Exterior foam wash
+              <Check size={14} /> Engine oil and filter change
             </li>
             <li>
-              <Check size={14} /> Interior vacuum & polish
+              <Check size={14} /> Brake inspection
             </li>
             <li>
-              <Check size={14} /> Tyre dressing
+              <Check size={14} /> Multi-point check
             </li>
             <li>
               <Video size={14} /> Live bodycam required
@@ -2518,7 +2482,7 @@ function WorkerApp() {
             <span>
               <i /> LIVE TO CUSTOMER
             </span>
-            <h1>Deep Clean · 00:42:18</h1>
+            <h1>Standard Servicing · 00:42:18</h1>
           </div>
           <button>
             <Headphones size={18} />
@@ -2623,17 +2587,12 @@ function WorkerApp() {
             <strong>₹1,860</strong>
             <span>3 payments</span>
           </div>
-          <div>
-            <small>INCENTIVES</small>
-            <strong>₹740</strong>
-            <span>This month</span>
-          </div>
         </div>
         <div className="section-title">
           <h2>Job history</h2>
           <button>See all</button>
         </div>
-        {["Deep Clean · Creta", "Express Wash · City", "Interior Care · Baleno"].map((job, i) => (
+        {["Standard Servicing · Creta", "Advance Servicing · City", "Standard Servicing · Baleno"].map((job, i) => (
           <div className="history-row" key={job}>
             <span>
               <Sparkles size={17} />
@@ -2675,7 +2634,7 @@ function WorkerApp() {
         <div className="settings-list worker-settings">
           {[
             [MapPin, "Service areas", "Seawoods, Nerul, Vashi, Belapur"],
-            [Sparkles, "Skills", "Exterior, interiors, detailing"],
+            [Sparkles, "Skills", "Standard, advance servicing"],
             [ShieldCheck, "Training & guidelines", "All 6 modules complete"],
             [ReceiptText, "Documents", "Aadhaar, licence, police verification"],
             [Bell, "Notifications", "Job requests and payout alerts"],
@@ -2761,9 +2720,9 @@ const adminModuleData: Record<
         "SAT-240619",
         "Aarav Mehta",
         "Hyundai Creta",
-        "Premium Exterior Wash",
+        "Standard Servicing",
         "Rahul More",
-        "₹1,212",
+        "₹3,112",
         "Paid",
         "In service",
       ],
@@ -2771,9 +2730,9 @@ const adminModuleData: Record<
         "SAT-240621",
         "Riya Shah",
         "Honda City",
-        "Deep Interior Cleaning",
+        "Advance Servicing",
         "Sanjay Patil",
-        "₹1,412",
+        "₹6,112",
         "Paid",
         "Arrived",
       ],
@@ -2781,9 +2740,9 @@ const adminModuleData: Record<
         "SAT-240624",
         "Karan Patel",
         "Tata Nexon",
-        "Complete Car Wash",
+        "Standard Servicing",
         "Unassigned",
-        "₹1,648",
+        "₹3,112",
         "Pending",
         "Awaiting worker",
       ],
@@ -2791,9 +2750,9 @@ const adminModuleData: Record<
         "SAT-240627",
         "Ananya Desai",
         "Kia Seltos",
-        "Premium Car Spa",
+        "Advance Servicing",
         "Imran Khan",
-        "₹2,712",
+        "₹6,112",
         "Paid",
         "Attention",
       ],
@@ -2801,9 +2760,9 @@ const adminModuleData: Record<
         "SAT-240630",
         "Nikhil Jain",
         "Tata Harrier",
-        "Foam Wash",
+        "Standard Servicing",
         "Pooja Kale",
-        "₹948",
+        "₹3,112",
         "Paid",
         "En route",
       ],
@@ -2832,7 +2791,7 @@ const adminModuleData: Record<
         "12 Jan 2024",
         "8",
         "₹12,640",
-        "Premium Exterior Wash",
+        "Standard Servicing",
         "Active",
       ],
       [
@@ -2841,7 +2800,7 @@ const adminModuleData: Record<
         "8 Mar 2024",
         "12",
         "₹18,920",
-        "Interior Deep Cleaning",
+        "Advance Servicing",
         "Active",
       ],
       [
@@ -2850,11 +2809,11 @@ const adminModuleData: Record<
         "19 Aug 2024",
         "5",
         "₹8,240",
-        "Complete Car Wash",
+        "Standard Servicing",
         "Active",
       ],
-      ["Ananya Desai", "+91 99870 31761", "2 Feb 2025", "3", "₹7,499", "Premium Car Spa", "New"],
-      ["Nikhil Jain", "+91 90042 71882", "22 Apr 2024", "1", "₹899", "Foam Wash", "Inactive"],
+      ["Ananya Desai", "+91 99870 31761", "2 Feb 2025", "3", "₹7,499", "Advance Servicing", "New"],
+      ["Nikhil Jain", "+91 90042 71882", "22 Apr 2024", "1", "₹2,999", "Standard Servicing", "Inactive"],
     ],
   },
   Workers: {
@@ -3078,7 +3037,7 @@ function AdminModule({ tab }: { tab: string }) {
               "Rahul More",
               "Aarav Mehta",
               "Hyundai Creta",
-              "Premium Exterior Wash",
+              "Standard Servicing",
               "42:18",
               "Strong · 5G",
               true,
@@ -3088,7 +3047,7 @@ function AdminModule({ tab }: { tab: string }) {
               "Sanjay Patil",
               "Riya Shah",
               "Honda City",
-              "Deep Interior Cleaning",
+              "Advance Servicing",
               "18:04",
               "Strong · 5G",
               true,
@@ -3157,9 +3116,8 @@ function AdminModule({ tab }: { tab: string }) {
           <div className="panel category-panel">
             <h3>Revenue by service</h3>
             {[
-              ["Full car care", "42%", "₹2.86L"],
-              ["Interior cleaning", "27%", "₹1.84L"],
-              ["Exterior cleaning", "23%", "₹1.57L"],
+              ["Advance Servicing", "58%", "₹3.96L"],
+              ["Standard Servicing", "34%", "₹2.32L"],
               ["Add-ons", "8%", "₹54K"],
             ].map((row) => (
               <div key={row[0]}>
@@ -3561,7 +3519,7 @@ function AdminDashboard() {
                         >
                           <td>
                             <strong>{row[0]}</strong>
-                            <small>{i % 2 ? "Express Wash" : "Deep Clean"}</small>
+                            <small>{i % 2 ? "Advance Servicing" : "Standard Servicing"}</small>
                           </td>
                           <td>
                             <strong>{row[1]}</strong>
@@ -3630,7 +3588,7 @@ function AdminDashboard() {
                   <div className="monitor-title">
                     <div>
                       <span>SAT-240619</span>
-                      <h3>Deep Clean · Hyundai Creta</h3>
+                      <h3>Standard Servicing · Hyundai Creta</h3>
                       <p>Arjun Khanna · Powai</p>
                     </div>
                     <button>
@@ -3716,7 +3674,7 @@ function AdminDashboard() {
                   </span>
                   <div>
                     <span>NEW COMPLAINT</span>
-                    <strong>Cleaning quality · Medium</strong>
+                    <strong>Service quality · Medium</strong>
                     <p>Evidence package attached</p>
                   </div>
                   <button>
