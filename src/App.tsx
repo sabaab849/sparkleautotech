@@ -173,20 +173,20 @@ const services: Service[] = [
 const addresses = [
   {
     id: "home",
-    label: "Home · Seawoods",
-    detail: "B-1204, Palm Beach Residency, Sector 50, Seawoods, Navi Mumbai 400706",
+    label: "Home · Andheri",
+    detail: "B-1204, Lokhandwala Complex, Andheri West, Mumbai 400053",
     note: "Parking: Tower B, Bay 42",
   },
   {
     id: "work",
-    label: "Work · Vashi",
-    detail: "Raghuleela Mall Annexe, Sector 30A, Vashi, Navi Mumbai 400703",
+    label: "Work · Bandra",
+    detail: "Linking Road, Bandra West, Mumbai 400050",
     note: "Meet at visitor parking",
   },
   {
     id: "family",
-    label: "Family · Nerul",
-    detail: "Sector 21, Nerul East, Navi Mumbai 400706",
+    label: "Family · Juhu",
+    detail: "Juhu Tara Road, Juhu, Mumbai 400049",
     note: "Call at gate",
   },
 ];
@@ -376,7 +376,7 @@ function HomeScreen({
           <MapPin size={16} />
           <span>
             <small>Service at</small>
-            <strong>Powai, Mumbai</strong>
+            <strong>Andheri, Mumbai</strong>
           </span>
           <ChevronDown size={15} />
         </button>
@@ -387,7 +387,7 @@ function HomeScreen({
       </div>
 
       <div className="welcome-copy">
-        <p>Good morning, Arjun</p>
+        <p>Good morning, Rahul</p>
         <h1>Your car deserves a fresh start.</h1>
       </div>
 
@@ -452,7 +452,7 @@ function HomeScreen({
 
       <section className="mobile-section home-rich-section">
         <div className="section-title">
-          <h2>Popular near Seawoods</h2>
+          <h2>Popular near Andheri</h2>
           <button onClick={() => navigate("service")}>View catalogue</button>
         </div>
         <div className="horizontal-service-list">
@@ -460,9 +460,6 @@ function HomeScreen({
             <button key={service.id} onClick={() => navigate("service")}>
               <span>{service.category}</span>
               <strong>{service.name}</strong>
-              <small>
-                From ₹{service.price} · {service.duration}
-              </small>
             </button>
           ))}
         </div>
@@ -490,7 +487,7 @@ function HomeScreen({
             “The live view made the service feel completely transparent. Rahul was punctual and
             thorough.”
           </p>
-          <strong>Riya Shah · Nerul</strong>
+          <strong>Riya Shah · Bandra</strong>
         </div>
       </section>
 
@@ -510,7 +507,6 @@ function VehicleScreen({
   selected: string;
   onSelect: (id: string) => void;
 }) {
-  const [managing, setManaging] = useState(false);
   const activeVehicle = vehicles.find((vehicle) => vehicle.id === selected) || vehicles[0];
   return (
     <div className="mobile-screen">
@@ -554,46 +550,6 @@ function VehicleScreen({
             </button>
           ))}
         </div>
-        <button className="add-card" onClick={() => setManaging(!managing)}>
-          <Plus size={18} />
-          <span>
-            <strong>Add another vehicle</strong>
-            <small>Registration number, make and model</small>
-          </span>
-          <ChevronRight size={18} />
-        </button>
-        {managing && (
-          <div className="inline-manager">
-            <div className="inline-manager-head">
-              <strong>Add a vehicle</strong>
-              <button onClick={() => setManaging(false)}>
-                <X size={15} />
-              </button>
-            </div>
-            <div className="form-grid">
-              <button>
-                <span>Brand & model</span>
-                <strong>Tata Nexon</strong>
-                <ChevronDown size={14} />
-              </button>
-              <button>
-                <span>Registration</span>
-                <strong>MH 43 DR 2025</strong>
-              </button>
-              <button>
-                <span>Category</span>
-                <strong>SUV</strong>
-                <ChevronDown size={14} />
-              </button>
-              <button>
-                <span>Fuel type</span>
-                <strong>Petrol</strong>
-                <ChevronDown size={14} />
-              </button>
-            </div>
-            <PrimaryButton onClick={() => setManaging(false)}>Save vehicle</PrimaryButton>
-          </div>
-        )}
         <div className="catalogue-note">
           <strong>Supported vehicle catalogue</strong>
           {Object.entries(vehicleCatalogue).map(([category, models]) => (
@@ -653,18 +609,6 @@ function ServiceScreen({
               </span>
               <span>
                 <Star size={16} fill="currentColor" /> 4.8 · 840 reviews
-              </span>
-            </div>
-            <h3>Pricing by vehicle</h3>
-            <div className="tier-row">
-              <span>
-                Hatchback <b>₹{detail.price - 150}</b>
-              </span>
-              <span>
-                Sedan <b>₹{detail.price}</b>
-              </span>
-              <span>
-                SUV <b>₹{detail.price + 200}</b>
               </span>
             </div>
             <h3>What’s included</h3>
@@ -847,8 +791,8 @@ function AddressScreen({
         <div className="map-road one" />
         <div className="map-road two" />
         <div className="map-road three" />
-        <span className="map-label a">Seawoods</span>
-        <span className="map-label b">Palm Beach Road</span>
+        <span className="map-label a">Andheri</span>
+        <span className="map-label b">Lokhandwala</span>
         <div className="pin-pulse">
           <MapPin size={23} fill="currentColor" />
         </div>
@@ -890,7 +834,7 @@ function AddressScreen({
           <div className="compact-form">
             <strong>New address</strong>
             <button>Flat / building</button>
-            <button>Area: Airoli</button>
+            <button>Area: Andheri</button>
             <button>Landmark (optional)</button>
             <PrimaryButton onClick={() => setAdding(false)}>Save address</PrimaryButton>
           </div>
@@ -1369,7 +1313,7 @@ function TrackingScreen({ next, back }: { next: () => void; back: () => void }) 
   );
 }
 
-function LiveScreen({ next, back }: { next: () => void; back: () => void }) {
+function LiveScreen({ next, back, serviceName }: { next: () => void; back: () => void; serviceName: string }) {
   const [camera, setCamera] = useState<CameraState>("connected");
   return (
     <div className="mobile-screen live-screen">
@@ -1432,7 +1376,7 @@ function LiveScreen({ next, back }: { next: () => void; back: () => void }) {
         <div className="live-title">
           <div>
             <span>STEP 3 OF 5</span>
-            <h1>Interior deep clean</h1>
+            <h1>{serviceName}</h1>
           </div>
           <strong>42%</strong>
         </div>
@@ -1502,7 +1446,7 @@ function CompleteScreen({ restart }: { restart: () => void }) {
             <Check size={23} />
           </div>
           <span className="eyebrow">COMPLETED AT 12:04 PM</span>
-          <h1>Your Creta is sparkling.</h1>
+          <h1>Your Creta is all set.</h1>
           <p>All 5 checklist items were completed and verified.</p>
         </div>
         <button className="evidence-card">
@@ -1661,8 +1605,8 @@ function BookingsScreen({ navigate }: { navigate: (route: CustomerRoute) => void
           <div className="detail-block">
             <MapPin size={18} />
             <span>
-              <strong>Home · Seawoods</strong>
-              <p>Palm Beach Residency, Sector 50, Navi Mumbai</p>
+              <strong>Home · Andheri</strong>
+              <p>Lokhandwala Complex, Andheri West, Mumbai</p>
             </span>
           </div>
           <div className="worker-card">
@@ -1786,7 +1730,7 @@ function ProfileScreen({ navigate }: { navigate: (route: CustomerRoute) => void 
   const [panel, setPanel] = useState<string | null>(null);
   const panelContent: Record<string, string[]> = {
     Vehicles: ["Hyundai Creta · Default", "Maruti Suzuki Baleno", "Honda City"],
-    Addresses: ["Home · Seawoods", "Work · Vashi", "Family · Nerul"],
+    Addresses: ["Home · Andheri", "Work · Bandra", "Family · Juhu"],
     Payments: ["UPI · arjun@okhdfcbank", "HDFC Visa ·•• 4821"],
     Offers: ["SPARKLE150 · ₹150 off", "WEEKDAY20 · 20% off selected services"],
     Notifications: ["Booking updates · On", "Offers and tips · On", "WhatsApp alerts · On"],
@@ -1846,9 +1790,9 @@ function ProfileScreen({ navigate }: { navigate: (route: CustomerRoute) => void 
     <div className="mobile-screen with-nav profile-screen">
       <MobileHeader title="Profile" action={<button className="text-button">Edit</button>} />
       <div className="profile-identity">
-        <div className="avatar">AK</div>
+        <div className="avatar">RS</div>
         <div>
-          <h1>Arjun Khanna</h1>
+          <h1>Rahul Sharma</h1>
           <p>+91 98765 43210</p>
         </div>
         <BadgeCheck size={19} />
@@ -1892,7 +1836,7 @@ function ProfileScreen({ navigate }: { navigate: (route: CustomerRoute) => void 
           <MapPin size={19} />
           <div>
             <strong>Saved addresses</strong>
-            <small>Seawoods, Vashi, Nerul</small>
+            <small>Andheri, Bandra, Juhu</small>
           </div>
           <ChevronRight size={17} />
         </button>
@@ -2205,7 +2149,7 @@ function CustomerApp() {
       />
     ),
     tracking: <TrackingScreen next={next} back={back} />,
-    live: <LiveScreen next={next} back={back} />,
+    live: <LiveScreen next={next} back={back} serviceName={(services.find((item) => item.id === selectedService) || services[0]).name} />,
     complete: <CompleteScreen restart={() => setStep("home")} />,
     bookings: <BookingsScreen navigate={navigate} />,
     profile: <ProfileScreen navigate={navigate} />,
@@ -2213,100 +2157,7 @@ function CustomerApp() {
   const screenLabel =
     index >= 0 ? customerSteps[index].label : step === "bookings" ? "My bookings" : "Profile";
 
-  return (
-    <main className="customer-workspace">
-      <aside className="journey-sidebar">
-        <span className="workspace-eyebrow">CUSTOMER EXPERIENCE</span>
-        <h1>From discovery to proof of service.</h1>
-        <p>
-          Browse without an account. Authentication appears only when a customer is ready to
-          confirm.
-        </p>
-        <div className="journey-list">
-          {customerSteps.map((item, i) => (
-            <button
-              key={item.id}
-              onClick={() => setStep(item.id)}
-              className={cx(step === item.id && "active", index >= 0 && i < index && "done")}
-            >
-              <span>{i < index ? <Check size={13} /> : String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <strong>{item.label}</strong>
-                <small>
-                  {i === 5 ? "Authentication gate" : i === 9 ? "Core USP" : "Customer flow"}
-                </small>
-              </div>
-              {step === item.id && <ArrowRight size={15} />}
-            </button>
-          ))}
-        </div>
-      </aside>
-      <section className="phone-stage">
-        <div className="stage-heading">
-          <div>
-            <span>
-              {index >= 0 ? `SCREEN ${index + 1} / ${customerSteps.length}` : "PRIMARY NAVIGATION"}
-            </span>
-            <h2>{screenLabel}</h2>
-          </div>
-          <div className="stage-controls">
-            <button onClick={back} disabled={index === 0}>
-              <ArrowLeft size={16} />
-            </button>
-            <button onClick={next} disabled={index < 0 || index === customerSteps.length - 1}>
-              <ArrowRight size={16} />
-            </button>
-          </div>
-        </div>
-        <PhoneFrame label="Customer · iOS / Android" dark={step === "live"}>
-          {screen}
-        </PhoneFrame>
-        <p className="stage-hint">
-          <span /> Use the buttons inside the device or the journey list to navigate.
-        </p>
-      </section>
-      <aside className="context-panel">
-        <div className="context-header">
-          <span>DESIGN NOTES</span>
-          <CircleHelp size={16} />
-        </div>
-        <div className="context-card">
-          <strong>
-            {step === "live" ? "Trust at the point of service" : "Progressive commitment"}
-          </strong>
-          <p>
-            {step === "live"
-              ? "Camera identity, encryption, task progress, and recovery states are visible without overwhelming the feed."
-              : "Vehicle and service context persist through the flow. Login is delayed until booking to protect browse conversion."}
-          </p>
-        </div>
-        <div className="context-card accent">
-          <Video size={19} />
-          <strong>Sparkle View</strong>
-          <p>
-            Positioned as a standard service layer—not a paid add-on—from discovery through
-            completion evidence.
-          </p>
-        </div>
-        <div className="context-list">
-          <span>STATE COVERAGE</span>
-          {[
-            "Happy path",
-            "Payment failure",
-            "No worker available",
-            "Camera reconnect",
-            "Delayed arrival",
-          ].map((state, i) => (
-            <div key={state}>
-              <span className={cx(i === 0 || i === 3 ? "ready" : "spec")} />
-              {state}
-              <small>{i === 0 || i === 3 ? "Interactive" : "Specified"}</small>
-            </div>
-          ))}
-        </div>
-      </aside>
-    </main>
-  );
+  return <div className="standalone-app">{screen}</div>;
 }
 
 function WorkerBottomNav({
@@ -2431,7 +2282,7 @@ function WorkerApp() {
             <div className="job-location">
               <MapPin size={15} />
               <span>
-                <strong>Hiranandani Gardens, Powai</strong>
+                <strong>Lokhandwala Complex, Andheri</strong>
                 <small>3.2 km · ~12 min</small>
               </span>
             </div>
@@ -2476,7 +2327,7 @@ function WorkerApp() {
               "Standard Servicing",
               "Hyundai Creta",
               "MH 02 FP 4871",
-              "Seawoods",
+              "Andheri",
               "10:00 AM",
               "₹620",
             ],
@@ -2486,7 +2337,7 @@ function WorkerApp() {
               "Advance Servicing",
               "Honda City",
               "MH 43 BN 6082",
-              "Nerul",
+              "Bandra",
               "11:30 AM",
               "₹740",
             ],
@@ -2496,7 +2347,7 @@ function WorkerApp() {
               "Standard Servicing",
               "Tata Nexon",
               "MH 46 CQ 7314",
-              "Vashi",
+              "Juhu",
               "2:00 PM",
               "₹810",
             ],
@@ -2506,7 +2357,7 @@ function WorkerApp() {
               "Advance Servicing",
               "Kia Seltos",
               "MH 01 EL 8820",
-              "Belapur",
+              "Goregaon",
               "4:30 PM",
               "₹1,050",
             ],
@@ -2562,9 +2413,9 @@ function WorkerApp() {
           <h1>Standard Servicing · Hyundai Creta</h1>
           <p className="job-sub">Thursday, 10:00 AM · 120 minutes</p>
           <div className="customer-line">
-            <div className="avatar light">AK</div>
+            <div className="avatar light">RS</div>
             <span>
-              <strong>Arjun Khanna</strong>
+              <strong>Rahul Sharma</strong>
               <small>Customer since 2024 · 8 services</small>
             </span>
             <button>
@@ -2574,8 +2425,8 @@ function WorkerApp() {
           <div className="detail-block">
             <MapPin size={18} />
             <span>
-              <strong>Maple Tower, Hiranandani Gardens</strong>
-              <p>Basement B2 · Bay 48 · Powai, Mumbai</p>
+              <strong>Lokhandwala Complex, Andheri West</strong>
+              <p>Basement B2 · Bay 48 · Andheri, Mumbai</p>
             </span>
           </div>
           <button className="navigation-button">
@@ -2703,12 +2554,12 @@ function WorkerApp() {
         <div className="checklist-live">
           {[
             "Pre-service vehicle inspection",
-            "Rinse vehicle",
-            "Apply pH-neutral foam",
-            "Clean exterior panels",
-            "Clean windows",
-            "Clean wheels and tyres",
-            "Hand dry vehicle",
+            "Engine oil and filter change",
+            "Brake pad inspection",
+            "Fluid level check",
+            "Air filter replacement",
+            "Tyre pressure and condition",
+            "Battery health check",
             "Final quality inspection",
           ].map((item, i) => (
             <button
@@ -2828,7 +2679,7 @@ function WorkerApp() {
         </div>
         <div className="settings-list worker-settings">
           {[
-            [MapPin, "Service areas", "Seawoods, Nerul, Vashi, Belapur"],
+            [MapPin, "Service areas", "Andheri, Bandra, Juhu, Goregaon"],
             [Sparkles, "Skills", "Standard, advance servicing"],
             [ShieldCheck, "Training & guidelines", "All 6 modules complete"],
             [ReceiptText, "Documents", "Aadhaar, licence, police verification"],
@@ -2852,50 +2703,7 @@ function WorkerApp() {
       </div>
     );
 
-  return (
-    <main className="worker-workspace">
-      <div className="workspace-intro">
-        <span className="workspace-eyebrow">WORKER EXPERIENCE</span>
-        <h1>Operational clarity, one job at a time.</h1>
-        <p>
-          Designed for fast scanning outdoors, explicit compliance checks, and reliable task
-          handoffs.
-        </p>
-        <div className="worker-flow-tabs">
-          {(Object.keys(labels) as WorkerStep[]).map((id, i) => (
-            <button key={id} className={cx(step === id && "active")} onClick={() => setStep(id)}>
-              <span>0{i + 1}</span>
-              {labels[id]}
-            </button>
-          ))}
-        </div>
-        <div className="worker-principles">
-          <div>
-            <ShieldCheck size={18} />
-            <span>
-              <strong>Consent before camera</strong>
-              <small>OTP creates an auditable handoff.</small>
-            </span>
-          </div>
-          <div>
-            <Wifi size={18} />
-            <span>
-              <strong>Connectivity is explicit</strong>
-              <small>No hidden camera failure states.</small>
-            </span>
-          </div>
-          <div>
-            <CheckCircle2 size={18} />
-            <span>
-              <strong>Proof before closure</strong>
-              <small>Checklist and evidence are required.</small>
-            </span>
-          </div>
-        </div>
-      </div>
-      <PhoneFrame label={`Worker · ${labels[step]}`}>{screen}</PhoneFrame>
-    </main>
-  );
+  return <div className="standalone-app">{screen}</div>;
 }
 
 const adminModuleData: Record<
@@ -3034,7 +2842,7 @@ const adminModuleData: Record<
         "Rahul More",
         "SPK-1842",
         "+91 98701 22018",
-        "Seawoods",
+        "Andheri",
         "On job",
         "SAT-240619",
         "862",
@@ -3045,7 +2853,7 @@ const adminModuleData: Record<
         "Sanjay Patil",
         "SPK-1771",
         "+91 98190 40210",
-        "Nerul",
+        "Bandra",
         "On job",
         "SAT-240621",
         "744",
@@ -3056,7 +2864,7 @@ const adminModuleData: Record<
         "Pooja Kale",
         "SPK-1928",
         "+91 99302 74820",
-        "Vashi",
+        "Juhu",
         "Available",
         "—",
         "508",
@@ -3067,7 +2875,7 @@ const adminModuleData: Record<
         "Imran Khan",
         "SPK-1684",
         "+91 97690 18422",
-        "Belapur",
+        "Goregaon",
         "Attention",
         "SAT-240627",
         "921",
@@ -3339,7 +3147,7 @@ function AdminModule({ tab }: { tab: string }) {
         </div>
         <div className="settings-grid">
           {[
-            ["Service zones", "Seawoods, Nerul, Vashi, Belapur, Airoli and Ghansoli"],
+            ["Service zones", "Andheri, Bandra, Juhu, Goregaon, Versova and Lokhandwala"],
             ["Allocation rules", "Skill, distance and worker availability"],
             ["Camera policy", "Consent required; audio off by default"],
             ["Payment capture", "Full prepayment at booking · decision pending"],
@@ -3997,7 +3805,7 @@ function QuestionsPage() {
           <tbody>
             <tr>
               <th>Launch market</th>
-              <td>Mumbai, beginning with Powai and adjacent service zones</td>
+              <td>Mumbai, beginning with Andheri and adjacent service zones</td>
               <td>
                 <span className="status-pill in-service">Demo only</span>
               </td>
@@ -4033,13 +3841,30 @@ function QuestionsPage() {
 export default function App() {
   const [role, setRole] = useState<Role>("customer");
   return (
-    <div className="app-shell">
-      <AppHeader role={role} setRole={setRole} />
-      {role === "customer" && <CustomerApp />}
-      {role === "worker" && <WorkerApp />}
-      {role === "admin" && <AdminDashboard />}
-      {role === "flow" && <EndToEndFlow openCustomer={() => setRole("customer")} />}
-      {role === "questions" && <QuestionsPage />}
+    <div className="app-standalone">
+      <nav className="app-top-nav">
+        <Logo />
+        <div className="top-nav-tabs">
+          {[
+            { id: "customer" as Role, label: "Customer" },
+            { id: "worker" as Role, label: "Worker" },
+            { id: "admin" as Role, label: "Admin" },
+          ].map((item) => (
+            <button
+              key={item.id}
+              className={cx(role === item.id && "active")}
+              onClick={() => setRole(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+      <div className={cx("app-content", role === "admin" && "admin-mode")}>
+        {role === "customer" && <CustomerApp />}
+        {role === "worker" && <WorkerApp />}
+        {role === "admin" && <AdminDashboard />}
+      </div>
     </div>
   );
 }
